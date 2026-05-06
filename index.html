@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IA Toolkit · 2º Bachillerato Tecnológico</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;500;700&family=Syne:wght@800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ═══════════════════════════════════════════════════════
+           VARIABLES (Criterio Tutorial-Alumno: Personalización)
+        ═══════════════════════════════════════════════════════ */
+        :root {
+            --bg: #05050a;
+            --surface: #0f111a;
+            --border: #1e293b;
+            --accent: #7c3aed; /* Violeta principal */
+            --accent-glow: rgba(124, 58, 237, 0.3);
+            --cyan: #06b6d4;
+            --text: #f1f5f9;
+            --muted: #94a3b8;
+            --font-main: 'Space Grotesk', sans-serif;
+            --font-title: 'Syne', sans-serif;
+            --font-code: 'JetBrains Mono', monospace;
+        }
+
+        /* ═══════════════════════════════════════════════════════
+           RESET Y BASE (Criterio: Semántica y Estructura)
+        ═══════════════════════════════════════════════════════ */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            font-family: var(--font-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* ═══════════════════════════════════════════════════════
+           NAVEGACIÓN (Sticky Menu)
+        ═══════════════════════════════════════════════════════ */
+        nav {
+            position: sticky;
+            top: 0;
+            background: rgba(5, 5, 10, 0.8);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 5%;
+            z-index: 1000;
+        }
+
+        .logo { font-family: var(--font-title); color: var(--cyan); font-size: 1.2rem; }
+        .nav-links { display: flex; gap: 2rem; list-style: none; }
+        .nav-links a { color: var(--text); text-decoration: none; font-size: 0.9rem; transition: 0.3s; }
+        .nav-links a:hover { color: var(--accent); }
+
+        /* ═══════════════════════════════════════════════════════
+           HERO SECTION (Index)
+        ═══════════════════════════════════════════════════════ */
+        header {
+            padding: 100px 5% 60px;
+            text-align: center;
+            background: radial-gradient(circle at top, #1e1b4b 0%, transparent 70%);
+        }
+
+        h1 { font-family: var(--font-title); font-size: clamp(2.5rem, 8vw, 5rem); line-height: 1; margin-bottom: 20px; }
+        .gradient-text { background: linear-gradient(90deg, var(--accent), var(--cyan)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .subtitle { color: var(--muted); max-width: 600px; margin: 0 auto; font-size: 1.1rem; }
+
+        /* ═══════════════════════════════════════════════════════
+           GRID DE ASIGNATURAS (Criterio: Al menos 2 IAs por materia)
+        ═══════════════════════════════════════════════════════ */
+        .container { padding: 40px 5%; max-width: 1200px; margin: 0 auto; }
+        .subjects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 25px;
+        }
+
+        .subject-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 30px;
+            transition: all 0.4s ease;
+            position: relative;
+        }
+
+        .subject-card:hover {
+            border-color: var(--accent);
+            box-shadow: 0 10px 30px var(--accent-glow);
+            transform: translateY(-5px);
+        }
+
+        .subject-card h2 {
+            font-family: var(--font-title);
+            font-size: 1.4rem;
+            margin-bottom: 20px;
+            color: var(--cyan);
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 10px;
+        }
+
+        .ai-tool { margin-bottom: 15px; }
+        .ai-name { font-family: var(--font-code); color: var(--accent); font-weight: bold; display: block; }
+        .ai-desc { font-size: 0.9rem; color: var(--muted); }
+
+        /* ═══════════════════════════════════════════════════════
+           FOOTER (Criterio: IES Sierra de las Villas)
+        ═══════════════════════════════════════════════════════ */
+        footer {
+            margin-top: 80px;
+            padding: 40px 5%;
+            border-top: 1px solid var(--border);
+            text-align: center;
+        }
+
+        .footer-info { font-size: 0.8rem; color: var(--muted); letter-spacing: 1px; }
+
+        /* BOTÓN SUBIR ARRIBA (Criterio Interactividad) */
+        #btnTop {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: var(--accent);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            box-shadow: 0 0 15px var(--accent);
+            z-index: 1001;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">EDU_IA.SYS</div>
+        <ul class="nav-links">
+            <li><a href="#hero">Inicio</a></li>
+            <li><a href="#subjects">Asignaturas</a></li>
+            <li><a href="#metodo">Método</a></li>
+        </ul>
+    </nav>
+
+    <header id="hero">
+        <p style="font-family: var(--font-code); color: var(--accent); margin-bottom: 1rem;">// RECURSOS SELECTIVIDAD 2026</p>
+        <h1>EL FUTURO DEL <br><span class="gradient-text">ESTUDIO</span></h1>
+        <p class="subtitle">Guía de herramientas de Inteligencia Artificial recomendadas para el éxito en el Bachillerato Tecnológico.</p>
+    </header>
+
+    <main class="container" id="subjects">
+        <div class="subjects-grid">
+            
+            <article class="subject-card">
+                <h2>Matemáticas II</h2>
+                <div class="ai-tool">
+                    <span class="ai-name">WolframAlpha</span>
+                    <p class="ai-desc">Motor de respuestas computacionales. Ideal para verificar derivadas, integrales y álgebra lineal con pasos detallados.</p>
+                </div>
+                <div class="ai-tool">
+                    <span class="ai-name">MathGPTPro</span>
+                    <p class="ai-desc">IA especializada en razonamiento matemático complejo para resolver problemas de geometría en el espacio.</p>
+                </div>
+            </article>
+
+            <article class="subject-card">
+                <h2>Física</h2>
+                <div class="ai-tool">
+                    <span class="ai-name">PhET Simulations (AI Enhanced)</span>
+                    <p class="ai-desc">Simulaciones interactivas de electromagnetismo y gravitación para visualizar conceptos abstractos.</p>
+                </div>
+                <div class="ai-tool">
+                    <span class="ai-name">Claude 3.5 Sonnet</span>
+                    <p class="ai-desc">Excelente para explicar la teoría cuántica y la relatividad con analogías precisas y sin alucinaciones.</p>
+                </div>
+            </article>
+
+            <article class="subject-card">
+                <h2>Tecnología e Ingeniería</h2>
+                <div class="ai-tool">
+                    <span class="ai-name">Tinkercad + IA</span>
+                    <p class="ai-desc">Diseño de circuitos y modelado 3D. Ayuda a depurar código de Arduino de forma lógica.</p>
+                </div>
+                <div class="ai-tool">
+                    <span class="ai-name">Perplexity AI</span>
+                    <p class="ai-desc">Buscador con fuentes reales para investigar materiales, procesos industriales y nuevas tecnologías.</p>
+                </div>
+            </article>
+
+            <article class="subject-card">
+                <h2>TIC II</h2>
+                <div class="ai-tool">
+                    <span class="ai-name">GitHub Copilot</span>
+                    <p class="ai-desc">Autocompletado de código para aprender Python y HTML de manera acelerada y eficiente.</p>
+                </div>
+                <div class="ai-tool">
+                    <span class="ai-name">v0.dev</span>
+                    <p class="ai-desc">Generación de interfaces web mediante prompts, facilitando el prototipado rápido de aplicaciones.</p>
+                </div>
+            </article>
+
+            <article class="subject-card">
+                <h2>Dibujo Técnico II</h2>
+                <div class="ai-tool">
+                    <span class="ai-name">Midjourney (V6)</span>
+                    <p class="ai-desc">Útil para la visualización creativa de piezas industriales y perspectivas complejas en diseño.</p>
+                </div>
+                <div class="ai-tool">
+                    <span class="ai-name">AutoCAD AI Helper</span>
+                    <p class="ai-desc">Asistente para optimizar comandos y estructurar planos de normalización técnica.</p>
+                </div>
+            </article>
+
+            <article class="subject-card">
+                <h2>Inglés / Lengua</h2>
+                <div class="ai-tool">
+                    <span class="ai-name">DeepL Write</span>
+                    <p class="ai-desc">Perfecciona la gramática y el estilo en los *writings* para alcanzar el nivel B2/C1.</p>
+                </div>
+                <div class="ai-tool">
+                    <span class="ai-name">Humata AI</span>
+                    <p class="ai-desc">Analiza archivos PDF (apuntes, lecturas) para resumir y responder preguntas sobre el texto.</p>
+                </div>
+            </article>
+
+        </div>
+    </main>
+
+    <div id="btnTop">↑</div>
+
+    <footer>
+        <div class="footer-info">
+            <p><strong>IES SIERRA DE LAS VILLAS</strong> · Departamento de Tecnología</p>
+            <p>SdA: Diseño Web con IA · 2º Bachillerato TIC · 2025/2026</p>
+            <p style="margin-top: 10px; opacity: 0.5;">Código optimizado siguiendo el Tutorial de Alumno v1.0</p>
+        </div>
+    </footer>
+
+    <script>
+        /* ── LÓGICA DE BOTÓN SUBIR ── */
+        const btnTop = document.getElementById('btnTop');
+        window.onscroll = function() {
+            if (document.body.scrollTop > 500 || document.documentElement.scrollTop > 500) {
+                btnTop.style.display = "flex";
+            } else {
+                btnTop.style.display = "none";
+            }
+        };
+        btnTop.onclick = function() {
+            window.scrollTo({top: 0, behavior: 'smooth'});
+        };
+
+        /* ── ANIMACIÓN DE REVELADO (Intersection Observer) ── */
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = "1";
+                    entry.target.style.transform = "translateY(0)";
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.subject-card').forEach(card => {
+            card.style.opacity = "0";
+            card.style.transform = "translateY(20px)";
+            card.style.transition = "all 0.6s ease-out";
+            observer.observe(card);
+        });
+    </script>
+</body>
+</html>
